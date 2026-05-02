@@ -1,0 +1,59 @@
+{
+  "architecture": "LSTM(64) \u2192 Dense(32, ReLU) \u2192 Dropout(0.3) \u2192 Dense(1, Sigmoid)",
+  "input_shape": [
+    100,
+    6
+  ],
+  "feature_columns": [
+    "accel_x",
+    "accel_y",
+    "accel_z",
+    "gyro_x",
+    "gyro_y",
+    "gyro_z"
+  ],
+  "samples_per_window": 100,
+  "step_samples": 10,
+  "labeling_strategy": "any_impact_sample",
+  "pressure_threshold_kg": 0.3,
+  "decision_threshold": 0.39,
+  "norm_mean": [
+    0.20542418956756592,
+    10.257689476013184,
+    0.5996545553207397,
+    1.9577356576919556,
+    1.1190783977508545,
+    -0.2180148810148239
+  ],
+  "norm_std": [
+    0.23851677775382996,
+    0.6027492880821228,
+    0.29430529475212097,
+    5.632225513458252,
+    0.2985205352306366,
+    0.546390175819397
+  ],
+  "train_sessions": [
+    "garage_door_20260317_182434_with_door",
+    "garage_door_20260317_182709_with_door",
+    "garage_door_20260317_182320_with_door",
+    "garage_door_20260317_182856_with_door",
+    "garage_door_20260317_182942_with_door",
+    "garage_door_20260317_182819_with_door",
+    "garage_door_20260317_182123_with_door"
+  ],
+  "val_sessions": [
+    "garage_door_20260317_182352_with_door",
+    "garage_door_20260317_182509_with_door"
+  ],
+  "test_sessions": [
+    "garage_door_20260317_182543_with_door",
+    "garage_door_20260317_182211_with_door"
+  ],
+  "class_weights": {
+    "0": 0.5431034482758621,
+    "1": 6.3
+  },
+  "epochs_trained": 13,
+  "best_val_loss": 0.025911830365657806
+}

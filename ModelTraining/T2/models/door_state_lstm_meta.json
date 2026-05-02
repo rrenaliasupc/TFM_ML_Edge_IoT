@@ -1,0 +1,72 @@
+{
+  "architecture": "LSTM(64) \u00e2\u2020\u2019 Dense(32, ReLU) \u00e2\u2020\u2019 Dropout(0.3) \u00e2\u2020\u2019 Dense(N_CLASSES, Softmax)",
+  "input_shape": [
+    100,
+    6
+  ],
+  "n_classes": 4,
+  "class_names": [
+    "CLOSING",
+    "OPENED",
+    "OPENING",
+    "STOPPED"
+  ],
+  "label_column": "door_state",
+  "feature_columns": [
+    "accel_x",
+    "accel_y",
+    "accel_z",
+    "gyro_x",
+    "gyro_y",
+    "gyro_z"
+  ],
+  "samples_per_window": 100,
+  "step_samples": 50,
+  "labeling_strategy": "majority_vote",
+  "norm_mean": [
+    0.2021666020154953,
+    10.251801490783691,
+    0.6075145602226257,
+    1.7933176755905151,
+    1.0951104164123535,
+    -0.23886705935001373
+  ],
+  "norm_std": [
+    0.1683177947998047,
+    0.37816885113716125,
+    0.2509625256061554,
+    4.559241771697998,
+    0.24590453505516052,
+    0.37619122862815857
+  ],
+  "train_sessions": [
+    "garage_door_20260317_182543_with_door",
+    "garage_door_20260317_182742_with_door",
+    "garage_door_20260317_182123_with_door",
+    "garage_door_20260317_182856_with_door",
+    "garage_door_20260317_183031_with_door",
+    "garage_door_20260317_182819_with_door",
+    "garage_door_20260317_182320_with_door",
+    "garage_door_20260317_182942_with_door",
+    "garage_door_20260317_182211_with_door",
+    "garage_door_20260317_182709_with_door"
+  ],
+  "val_sessions": [
+    "garage_door_20260317_182352_with_door",
+    "garage_door_20260317_182434_with_door"
+  ],
+  "test_sessions": [
+    "garage_door_20260317_182616_with_door",
+    "garage_door_20260317_182509_with_door"
+  ],
+  "class_weights": {
+    "0": 0.8282548476454293,
+    "1": 1.1544401544401544,
+    "2": 1.0794223826714802,
+    "3": 2.3088803088803087
+  },
+  "epochs_trained": 44,
+  "best_val_loss": 0.11718016117811203,
+  "best_val_accuracy": 0.9672130942344666,
+  "deployment_note": "NOT deployable on TFLite Micro (UnidirectionalSequenceLSTM absent from MicroMutableOpResolver)"
+}

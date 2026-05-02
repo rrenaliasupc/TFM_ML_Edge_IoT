@@ -1,0 +1,16 @@
+{
+  "task": "T1",
+  "model": "FFNN",
+  "dataset": "enrotllable1",
+  "timestamp": "2026-05-02",
+  "test_accuracy": 0.9128,
+  "positive_class": "IMPACT",
+  "precision": 0.3571,
+  "recall": 0.4545,
+  "f1": 0.4,
+  "auc_roc": 0.7905,
+  "threshold": 0.59,
+  "tflite_int8_kb": 23.6,
+  "tflite_f32_kb": 79.6,
+  "epochs_trained": 24
+}

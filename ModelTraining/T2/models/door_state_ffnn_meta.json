@@ -1,0 +1,29 @@
+{
+  "model_prefix": "door_state_ffnn",
+  "architecture": "FFNN",
+  "label_column": "door_state",
+  "labeling_strategy": "majority_vote",
+  "n_classes": 4,
+  "class_names": [
+    "CLOSING",
+    "OPENED",
+    "OPENING",
+    "STOPPED"
+  ],
+  "feature_columns": [
+    "accel_x",
+    "accel_y",
+    "accel_z",
+    "gyro_x",
+    "gyro_y",
+    "gyro_z"
+  ],
+  "samples_per_window": 100,
+  "step_samples": 50,
+  "tflite_ops": "TFLITE_BUILTINS",
+  "quantization": "int8",
+  "val_accuracy": 0.7622950819672131,
+  "test_accuracy": 0.8194444444444444,
+  "epochs_trained": 25,
+  "timestamp": "2026-05-02T16:21:18.608986"
+}

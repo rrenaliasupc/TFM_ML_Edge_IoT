@@ -1,0 +1,16 @@
+{
+  "task": "T3",
+  "model": "FFNN Autoencoder",
+  "dataset": "enrotllable1",
+  "timestamp": "2026-05-02",
+  "positive_class": "Anomaly",
+  "test_accuracy": 0.9779,
+  "precision": 0.75,
+  "recall": 1.0,
+  "f1": 0.8571,
+  "auc_roc": 0.997,
+  "threshold_mse": 2.928652,
+  "tflite_int8_kb": 184.9,
+  "epochs_trained": 100,
+  "architecture": "600->128(relu)->Dropout(0.1)->32(relu)->128(relu)->Dropout(0.1)->600(linear)"
+}

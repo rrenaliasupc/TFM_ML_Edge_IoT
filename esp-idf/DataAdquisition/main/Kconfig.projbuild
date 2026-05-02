@@ -1,0 +1,228 @@
+menu "Garage Door Acquisition Configuration"
+
+    choice APPLICATION_MODE
+        prompt "Application Mode"
+        default PRODUCTION_MODE
+        help
+            Select the application operating mode.
+            
+            - Production Mode: Full data acquisition system with FreeRTOS tasks,
+              SD card storage, serial streaming, and WiFi upload to Edge Impulse.
+              
+            - Calibration Mode: Sensor testing and calibration tool. Use this mode
+              to verify sensor operation and calibrate the HX711 load cell.
+        
+        config PRODUCTION_MODE
+            bool "Production Mode (Data Capture)"
+            help
+                Production mode with complete data acquisition pipeline:
+                - Multi-sensor synchronized capture (IMU 100Hz, HX711 10Hz)
+                - FreeRTOS tasks for concurrent operation
+                - SD card storage with CSV/JSON format
+                - Real-time serial streaming
+                - WiFi upload to Edge Impulse
+                - Automatic maneuver detection and stop
+        
+        config CALIBRATION_MODE
+            bool "Calibration Mode (Test & Calibrate)"
+            help
+                Calibration and testing mode:
+                - Sensor initialization tests
+                - IMU self-test and temperature reading
+                - HX711 tare and calibration procedures
+                - Continuous sensor reading for verification
+                - Displays calibration values for configuration
+    endchoice
+
+    menu "WiFi Configuration"
+        config WIFI_SSID
+            string "WiFi SSID"
+            default "JCMGuest"
+            help
+                SSID (network name) to connect to.
+
+        config WIFI_PASSWORD
+            string "WiFi Password"
+            default ""
+            help
+                WiFi password (WPA or WPA2).
+
+        config WIFI_MAXIMUM_RETRY
+            int "Maximum retry"
+            default 5
+            help
+                Set the maximum retry value for WiFi connection.
+    endmenu
+
+    menu "Edge Impulse Configuration"
+        config EI_API_KEY
+            string "Edge Impulse API Key"
+            default ""
+            help
+                Your Edge Impulse API key for uploading data.
+
+        config EI_PROJECT_ID
+            string "Edge Impulse Project ID"
+            default ""
+            help
+                Your Edge Impulse project ID.
+
+        config EI_DEVICE_NAME
+            string "Device Name"
+            default "ESP32-S3-GarageDoor"
+            help
+                Name of this device in Edge Impulse.
+
+        config EI_ENABLE_UPLOAD
+            bool "Enable Edge Impulse WiFi Upload"
+            default n
+            help
+                Enable automatic upload to Edge Impulse via WiFi.
+
+        choice INFERENCE_MODEL_BACKEND
+            prompt "Inference Model Backend"
+            default INFERENCE_MODEL_EDGE_IMPULSE
+            help
+                Select the inference backend used in model inference mode.
+
+            config INFERENCE_MODEL_EDGE_IMPULSE
+                bool "Edge Impulse export"
+
+            config INFERENCE_MODEL_TFLM
+                bool "TensorFlow Lite Micro"
+        endchoice
+
+        config INFERENCE_SD_STORAGE_DEFAULT
+            bool "Enable SD storage in inference mode by default"
+            default n
+            help
+                When enabled, inference mode keeps raw SD storage active unless changed at runtime.
+    endmenu
+
+    menu "Data Acquisition Configuration"
+        config IMU_SAMPLE_RATE_HZ
+            int "IMU Sample Rate (Hz)"
+            default 100
+            range 10 1000
+            help
+                Sample rate for IMU sensor (accelerometer + gyroscope).
+
+        config PRESSURE_SAMPLE_RATE_HZ
+            int "Pressure Sensor Sample Rate (Hz)"
+            default 20
+            range 1 100
+            help
+                Sample rate for HX711 pressure sensor.
+
+        config DEFAULT_CAPTURE_DURATION_MS
+            int "Default Capture Duration (ms)"
+            default 10000
+            help
+                Default duration for data capture in milliseconds.
+
+        config ENABLE_AUTO_STOP
+            bool "Enable Automatic Stop Detection"
+            default y
+            help
+                Automatically stop capture when maneuver is detected as finished.
+
+        config AUTO_STOP_THRESHOLD_MS
+            int "Auto-stop Threshold (ms)"
+            default 2000
+            help
+                Time of inactivity before auto-stopping capture (ms).
+
+        choice DATA_FORMAT
+            prompt "Default Data Format"
+            default DATA_FORMAT_CSV
+            help
+                Select default output format for data storage.
+
+            config DATA_FORMAT_CSV
+                bool "CSV Format"
+            config DATA_FORMAT_JSON
+                bool "JSON Format"
+        endchoice
+
+        config ENABLE_SD_CARD
+            bool "Enable SD Card Storage"
+            default y
+            help
+                Save data to SD card.
+
+        config ENABLE_SERIAL_STREAM
+            bool "Enable Serial Streaming"
+            default y
+            help
+                Stream data via serial port in real-time.
+    endmenu
+
+    menu "GPIO Pin Configuration"
+        config PIN_IMU_SDA
+            int "IMU I2C SDA Pin"
+            default 48
+            help
+                GPIO pin for IMU I2C SDA (data line).
+
+        config PIN_IMU_SCL
+            int "IMU I2C SCL Pin"
+            default 47
+            help
+                GPIO pin for IMU I2C SCL (clock line).
+
+        config IMU_I2C_ADDRESS
+            hex "IMU I2C Address"
+            default 0x6B
+            help
+                I2C address for QMI8658C IMU (typically 0x6A or 0x6B).
+
+        config IMU_I2C_FREQ_HZ
+            int "IMU I2C Clock Frequency (Hz)"
+            default 400000
+            help
+                I2C bus clock frequency (typically 100000 or 400000 Hz).
+
+        config PIN_HX711_DOUT
+            int "HX711 Data Pin"
+            default 6
+            help
+                GPIO pin for HX711 data output.
+
+        config PIN_HX711_SCK
+            int "HX711 Clock Pin"
+            default 7
+            help
+                GPIO pin for HX711 serial clock.
+        
+        config HX711_SCALE_FACTOR
+            string "HX711 Scale Factor"
+            default "21.61046"
+            help
+                Calibration scale factor for HX711 (raw units to kg conversion).
+        
+        config HX711_IMPACT_THRESHOLD
+            int "Impact Detection Threshold"
+            default 1000
+            help
+                Force threshold for impact detection (in raw units).
+
+        config PIN_LIMIT_SWITCH_D
+            int "Limit Switch D Pin (Near Floor)"
+            default 4
+            help
+                GPIO pin for limit switch D (near floor).
+
+        config PIN_LIMIT_SWITCH_E
+            int "Limit Switch E Pin (Floor Contact)"
+            default 5
+            help
+                GPIO pin for limit switch E (floor contact).
+
+        config PIN_OUTPUT_RELAY
+            int "Output Relay Pin"
+            default 9
+            help
+                GPIO pin for output relay (safety inversion signal).
+    endmenu
+
+endmenu

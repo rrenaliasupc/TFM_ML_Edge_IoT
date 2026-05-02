@@ -1,0 +1,8 @@
+# Temporary files
+ModelTraining/__pycache__
+
+ModelTraining/model
+ModelTraining/TensorFlowTest.ipynb
+ModelTraining/xxd.exe
+# Recorded data
+# RecordedData/

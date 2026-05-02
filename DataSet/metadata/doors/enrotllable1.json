@@ -1,0 +1,18 @@
+﻿{
+    "door_type":  "enrotllable1",
+    "description":  "Rolling garage door 1",
+    "time_offset_ms":  -5400,
+    "source_folders":  {
+                           "raw":  "raw/enrotllable1",
+                           "processed":  "processed/enrotllable1",
+                           "derived_closing_impact_with_impact":  "derived/closing_impact/enrotllable1/with_impact",
+                           "derived_closing_impact_without_impact":  "derived/closing_impact/enrotllable1/without_impact"
+                       },
+    "file_counts":  {
+                        "raw":  14,
+                        "processed":  14,
+                        "derived_closing_impact_with_impact":  13,
+                        "derived_closing_impact_without_impact":  1
+                    },
+    "notes":  "Derived subset keeps only CLOSING and IMPACT rows and removes CLOSING rows after the first IMPACT. Uses the semantic impact column (post-processed), not the raw impact_detected hardware signal. Session 183031 has no IMPACT events and is routed to without_impact."
+}

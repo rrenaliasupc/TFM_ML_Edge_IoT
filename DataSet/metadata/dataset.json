@@ -1,0 +1,43 @@
+﻿{
+    "dataset_name":  "garage_door_dataset",
+    "version":  "0.1.0",
+    "description":  "Garage door sensor dataset organized for machine learning experiments.",
+    "doors":  [
+                  {
+                      "door_type":  "enrotllable1",
+                      "raw_files":  14,
+                      "processed_files":  14,
+                      "derived_closing_impact_with_impact_files":  14,
+                      "time_offset_ms":  -5400
+                  },
+                  {
+                      "door_type":  "batent",
+                      "raw_files":  15,
+                      "processed_files":  15,
+                      "derived_closing_impact_with_impact_files":  15,
+                      "time_offset_ms":  -10500
+                  },
+                  {
+                      "door_type":  "enrotllable_prof",
+                      "raw_files":  10,
+                      "processed_files":  10,
+                      "derived_closing_impact_with_impact_files":  10,
+                      "time_offset_ms":  -3500
+                  }
+              ],
+    "folders":  {
+                    "raw":  "Original sensor CSV files grouped by door type.",
+                    "processed":  "Aggregated CSV files with aligned labels grouped by door type.",
+                    "derived":  "Task-specific subsets for experiments.",
+                    "metadata":  "Dataset-level, door-level, and session-level metadata.",
+                    "manifests":  "CSV inventories for reproducible ML pipelines.",
+                    "splits":  "Train, validation, and test split definitions."
+                },
+    "manifests":  {
+                      "files":  "manifests/files.csv",
+                      "summary":  "manifests/summary.csv"
+                  },
+    "notebooks":  [
+                      "DataExplore/DataAgregation/DataAgregatedExplore.ipynb"
+                  ]
+}

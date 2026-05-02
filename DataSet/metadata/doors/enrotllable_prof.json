@@ -1,0 +1,16 @@
+﻿{
+    "door_type":  "enrotllable_prof",
+    "description":  "Professional rolling door",
+    "time_offset_ms":  -3500,
+    "source_folders":  {
+                           "raw":  "raw/enrotllable_prof",
+                           "processed":  "processed/enrotllable_prof",
+                           "derived_closing_impact_with_impact":  "derived/closing_impact/enrotllable_prof/with_impact"
+                       },
+    "file_counts":  {
+                        "raw":  10,
+                        "processed":  10,
+                        "derived_closing_impact_with_impact":  10
+                    },
+    "notes":  "Derived subset keeps only CLOSING and IMPACT rows and removes CLOSING rows after the first IMPACT. Uses the semantic impact column (post-processed), not the raw impact_detected hardware signal. All sessions contain IMPACT events."
+}

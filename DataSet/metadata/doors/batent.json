@@ -1,0 +1,18 @@
+﻿{
+    "door_type":  "batent",
+    "description":  "Swing garage door",
+    "time_offset_ms":  -10500,
+    "source_folders":  {
+                           "raw":  "raw/batent",
+                           "processed":  "processed/batent",
+                           "derived_closing_impact_with_impact":  "derived/closing_impact/batent/with_impact",
+                           "derived_closing_impact_without_impact":  "derived/closing_impact/batent/without_impact"
+                       },
+    "file_counts":  {
+                        "raw":  15,
+                        "processed":  15,
+                        "derived_closing_impact_with_impact":  13,
+                        "derived_closing_impact_without_impact":  2
+                    },
+    "notes":  "Derived subset keeps only CLOSING and IMPACT rows and removes CLOSING rows after the first IMPACT. Uses the semantic impact column (post-processed), not the raw impact_detected hardware signal. Sessions 184548 and 190004 have no IMPACT events and are routed to without_impact."
+}

@@ -1,0 +1,18 @@
+{
+  "task": "T2",
+  "model": "TCN",
+  "dataset": "enrotllable1",
+  "timestamp": "2026-05-02",
+  "classes": [
+    "CLOSING",
+    "OPENED",
+    "OPENING",
+    "STOPPED"
+  ],
+  "test_accuracy": 0.9583,
+  "weighted_f1": 0.9582,
+  "macro_f1": 0.9577,
+  "tflite_int8_kb": 53.1,
+  "tflite_f32_kb": 118.5,
+  "epochs_trained": 19
+}

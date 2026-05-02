@@ -1,0 +1,16 @@
+{
+  "task": "T1",
+  "model": "Conv1D",
+  "dataset": "enrotllable1",
+  "timestamp": "2026-05-02",
+  "test_accuracy": 0.9651,
+  "positive_class": "IMPACT",
+  "precision": 0.6471,
+  "recall": 1.0,
+  "f1": 0.7857,
+  "auc_roc": 0.9994,
+  "threshold": 0.1,
+  "tflite_int8_kb": 22.6,
+  "tflite_f32_kb": 57.6,
+  "epochs_trained": 22
+}

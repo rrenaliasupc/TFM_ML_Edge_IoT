@@ -1,0 +1,19 @@
+{
+  "task": "T2",
+  "model": "LSTM",
+  "dataset": "enrotllable1",
+  "timestamp": "2026-05-02",
+  "classes": [
+    "CLOSING",
+    "OPENED",
+    "OPENING",
+    "STOPPED"
+  ],
+  "test_accuracy": 0.9583,
+  "weighted_f1": 0.958,
+  "macro_f1": 0.9563,
+  "tflite_int8_kb": null,
+  "tflite_f32_kb": 90.8,
+  "epochs_trained": 44,
+  "note": "LSTM not deployable to TFLite Micro (SELECT_TF_OPS required)"
+}

@@ -1,0 +1,16 @@
+{
+  "task": "T1",
+  "model": "TCN",
+  "dataset": "enrotllable1",
+  "timestamp": "2026-05-02",
+  "test_accuracy": 0.9826,
+  "positive_class": "IMPACT",
+  "precision": 0.7857,
+  "recall": 1.0,
+  "f1": 0.88,
+  "auc_roc": 0.9994,
+  "threshold": 0.1,
+  "tflite_int8_kb": 52.7,
+  "tflite_f32_kb": 117.9,
+  "epochs_trained": 19
+}

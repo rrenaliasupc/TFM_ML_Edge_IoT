@@ -1,0 +1,60 @@
+{
+  "feature_columns": [
+    "accel_x",
+    "accel_y",
+    "accel_z",
+    "gyro_x",
+    "gyro_y",
+    "gyro_z"
+  ],
+  "samples_per_window": 100,
+  "step_samples": 10,
+  "labeling_strategy": "any_impact_sample",
+  "class_names": [
+    "normal",
+    "anomaly"
+  ],
+  "n_classes": 2,
+  "mean": [
+    0.20789749920368195,
+    10.250926971435547,
+    0.541691243648529,
+    1.9447708129882812,
+    1.1102218627929688,
+    -0.2228895127773285
+  ],
+  "std": [
+    0.2029973715543747,
+    0.4646541476249695,
+    0.26486125588417053,
+    4.5601487159729,
+    0.2458343654870987,
+    0.3941127359867096
+  ],
+  "train_sessions_wi": [
+    "garage_door_20260317_182543_with_door",
+    "garage_door_20260317_182942_with_door",
+    "garage_door_20260317_182352_with_door",
+    "garage_door_20260317_182509_with_door",
+    "garage_door_20260317_182856_with_door",
+    "garage_door_20260317_182211_with_door",
+    "garage_door_20260317_182819_with_door"
+  ],
+  "val_sessions_wi": [
+    "garage_door_20260317_182123_with_door",
+    "garage_door_20260317_182434_with_door"
+  ],
+  "test_sessions_wi": [
+    "garage_door_20260317_182709_with_door",
+    "garage_door_20260317_182320_with_door"
+  ],
+  "nwi_sessions": [
+    "garage_door_20260317_182352_with_door",
+    "garage_door_20260317_182616_with_door",
+    "garage_door_20260317_182742_with_door",
+    "garage_door_20260317_183031_with_door"
+  ],
+  "n_train": 1745,
+  "n_val": 173,
+  "n_test": 181
+}

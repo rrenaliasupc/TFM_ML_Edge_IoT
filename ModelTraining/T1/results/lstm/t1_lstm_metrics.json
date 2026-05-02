@@ -1,0 +1,17 @@
+{
+  "task": "T1",
+  "model": "LSTM",
+  "dataset": "enrotllable1",
+  "timestamp": "2026-05-02",
+  "test_accuracy": 0.9419,
+  "positive_class": "IMPACT",
+  "precision": 0.5238,
+  "recall": 1.0,
+  "f1": 0.6875,
+  "auc_roc": 0.9994,
+  "threshold": 0.39,
+  "tflite_int8_kb": null,
+  "tflite_f32_kb": 90.2,
+  "epochs_trained": 13,
+  "note": "LSTM not deployable to TFLite Micro (SELECT_TF_OPS required)"
+}
