@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this code, dataset, or models in your research, please cite as below."
+type: software
+title: "Execution of Machine Learning Algorithms at the Edge Using Edge Impulse and IoT Devices — Source and Dataset Repository"
+authors:
+  - family-names: Renalias Zueras
+    given-names: Ricard
+    affiliation: "Universitat Politècnica de Catalunya (UPC)"
+repository-code: "https://github.com/rrenaliasupc/TFM_ML_Edge_IoT"
+url: "https://github.com/rrenaliasupc/TFM_ML_Edge_IoT"
+date-released: "2026-05-03"
+abstract: >
+  Source code, firmware, training scripts, INT8 TFLite models, and dataset for a
+  TFM (Master's Thesis) on embedded machine learning for garage door supervision
+  on the ESP32-S3 microcontroller. Includes a multi-session IMU + pressure sensor
+  dataset, a custom TensorFlow Lite Micro (TFLM) training pipeline, and an
+  Edge Impulse comparison for three tasks: impact detection, door state
+  classification, and anomaly detection.
+keywords:
+  - TinyML
+  - Edge AI
+  - ESP32-S3
+  - TensorFlow Lite Micro
+  - Edge Impulse
+  - embedded machine learning
+  - IoT
+  - anomaly detection
+  - door supervision
+  - FreeRTOS
